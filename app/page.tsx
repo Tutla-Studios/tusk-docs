@@ -4,6 +4,7 @@ import { Navbar, Footer, FeatureCard, Terminal, CTABanner } from "@tutla/design/
 import { DISCORD, GITHUB, TUSKCORD, docs } from "./links";
 
 const nav = [
+  { label: "Bot ideas", href: "/ideas" },
   { label: "Docs", href: docs(), external: true },
   { label: "Reference", href: docs("reference"), external: true },
   { label: "TuskCord", href: TUSKCORD, external: true, accent: true },
@@ -138,6 +139,15 @@ export default function Home() {
         </section>
 
         <section className="section">
+          <Badge variant="outline">Bot ideas</Badge>
+          <h2>Not sure what to build?</h2>
+          <p className="section-intro">
+            Welcome messages, support tickets, polls, a Minecraft server status command and 18 more, each with working code you
+            can open on TuskCord in one click. <a href="/ideas">See all the bot ideas</a>
+          </p>
+        </section>
+
+        <section className="section">
           <CTABanner
             title="Read the docs on Tutla Wiki"
             desc="Guides for every part of the language, and a reference of every effect, event and type, built straight from TuSK's code."
@@ -147,6 +157,7 @@ export default function Home() {
       </main>
 
       <Footer links={[
+        { label: "Bot ideas", href: "/ideas" },
         { label: "Docs", href: docs(), external: true },
         { label: "TuskCord", href: TUSKCORD, external: true },
         { label: "GitHub", href: GITHUB, external: true },

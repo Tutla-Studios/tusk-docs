@@ -168,3 +168,23 @@
     overflow-x: auto;
   }
 }
+
+/* Bot ideas pages */
+.page-top { padding-top: 140px; }
+.page-title { margin: 14px 0 12px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text-strong); }
+.crumbs { margin: 0 0 14px; font-size: 0.76rem; color: var(--text-muted); }
+.crumbs a { color: var(--text-muted); }
+.idea { max-width: 820px; }
+.idea h2 { margin: 34px 0 10px; font-size: 1.15rem; }
+.idea p, .idea li { color: var(--text-body); line-height: 1.8; font-size: 0.9rem; }
+.idea ul { padding-left: 20px; }
+.idea code { color: var(--text-gold); background: rgba(205, 177, 127, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+.small { font-size: 0.78rem !important; color: var(--text-muted) !important; }
+.idea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+.idea-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-1); background: rgba(255, 255, 255, 0.02); color: inherit; text-decoration: none; transition: border-color 200ms, transform 200ms; }
+.idea-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.idea-card strong { color: var(--text-strong); font-size: 0.95rem; }
+.idea-card span { color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
+.open-box { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; margin-top: 36px; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: rgba(205, 177, 127, 0.05); }
+.open-box strong { display: block; color: var(--text-strong); margin-bottom: 4px; }
+.open-box span { font-size: 0.84rem; color: var(--text-body); }

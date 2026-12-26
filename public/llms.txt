@@ -1,0 +1,7 @@
+# TuSK
+
+> TuSK is Tutla's free, open-source language for Discord bots that reads like English (https://github.com/Tutla-Studios/Tusk). TuskCord (https://tuskcord.tutla.net) hosts TuSK bots for free.
+
+- [llms-full.txt](https://tuskcord.tutla.net/llms-full.txt): the whole TuSK language, the rules that keep a script working, and 30 tested examples. Read it before writing TuSK.
+- [Bot ideas](https://tusk.tutla.net/ideas): 22 bot ideas with working TuSK code.
+- [Docs](https://wiki.tutla.net/tusk): the language for people.

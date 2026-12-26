@@ -1,0 +1,529 @@
+[
+  {
+    "slug": "auto-role",
+    "title": "Auto role",
+    "category": "Welcome",
+    "summary": "Gives every new member a role the moment they join.",
+    "intro": "Saves you clicking through the member list. Pair it with the welcome message.",
+    "how": [
+      "`get role \"Member\" in event_server` finds the role by name.",
+      "`grant event_member member_role in` gives it to the person who joined."
+    ],
+    "setup": [
+      "Make a role called Member, or change the name.",
+      "Give the bot Manage Roles, and drag its role above Member in your server settings.",
+      "Turn on the Server Members intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "autorole.tusk": "# Gives the Member role to everyone who joins.\non join toall\n    set member_role to get role \"Member\" in event_server\n    grant event_member member_role in\nend\n"
+    },
+    "who": "Servers that hide channels until people have a Member role.",
+    "variations": [
+      "Give a different role to bots and to people.",
+      "Pair it with the welcome message."
+    ]
+  },
+  {
+    "slug": "coin-flip",
+    "title": "Coin flip command",
+    "category": "Games",
+    "summary": "A /flip slash command for settling arguments.",
+    "intro": "Heads or tails, as a slash command so it shows up in Discord's command list.",
+    "how": [
+      "`random item of [\"Heads\", \"Tails\"]` picks one of the two.",
+      "The answer goes back to whoever ran /flip."
+    ],
+    "setup": [
+      "New slash commands can take a while to appear in Discord."
+    ],
+    "needsWeb": false,
+    "files": {
+      "flip.tuskcmd": "/flip \"Flips a coin\"\nsend \"🪙 \" + random item of [\"Heads!\", \"Tails!\"] to ctx\n"
+    },
+    "who": "Any server that settles arguments, picks teams or decides who goes first.",
+    "variations": [
+      "Make it a message command too, for people who don't use slash commands."
+    ]
+  },
+  {
+    "slug": "countdown",
+    "title": "Countdown",
+    "category": "Fun",
+    "summary": "!countdown counts down from 3 by editing one message.",
+    "intro": "Shows how a bot can keep the message it sent and change it later.",
+    "how": [
+      "`set m to reply to ...` keeps the bot's own message in m.",
+      "`wait 1 second` pauses, then `edit m to ...` changes the text."
+    ],
+    "setup": [
+      "Turn on the Message Content intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "countdown.tusk": "# !countdown edits one message from 3 down to go.\non message\n    if event_message's content is \"!countdown\" then\n        set m to reply to event_message with \"3...\"\n        wait 1 second\n        edit m to \"2...\"\n        wait 1 second\n        edit m to \"1...\"\n        wait 1 second\n        edit m to \"Go! 🚀\"\n    end\nend\n"
+    },
+    "who": "Event servers: tournament starts, giveaway ends, movie nights.",
+    "variations": [
+      "Count down from 10 for a bigger moment.",
+      "Ping @everyone when it reaches go, if your server allows it."
+    ]
+  },
+  {
+    "slug": "dice-roll",
+    "title": "Dice roll command",
+    "category": "Games",
+    "summary": "A /roll slash command that rolls a six-sided die.",
+    "intro": "A tiny slash command, and a good first look at .tuskcmd files. The first line names the command, and the rest runs when someone uses it.",
+    "how": [
+      "The file ends in .tuskcmd, so TuSK makes it a slash command.",
+      "`random number between 1 and 6` includes both ends.",
+      "`send ... to ctx` answers the person who used the command."
+    ],
+    "setup": [
+      "Slash commands can take up to an hour to show up the first time Discord sees them."
+    ],
+    "needsWeb": false,
+    "files": {
+      "roll.tuskcmd": "/roll \"Rolls a six-sided die\"\nset n to random number between 1 and 6\nsend \"🎲 You rolled a \" + convert n to STRING to ctx\n"
+    },
+    "who": "Tabletop and roleplay servers, and anyone who needs a fair coin or die.",
+    "variations": [
+      "Change 6 to 20 for a d20.",
+      "Roll two dice and add them up.",
+      "Make /roll2 and /roll20 as separate .tuskcmd files."
+    ]
+  },
+  {
+    "slug": "goodbye-message",
+    "title": "Goodbye message",
+    "category": "Welcome",
+    "summary": "Posts a short note when someone leaves.",
+    "intro": "Handy for small servers where you want to notice who left. It says their name, not a ping, since they can't see it anymore.",
+    "how": [
+      "`on leave toall` runs when a member leaves or is kicked.",
+      "`event_member's name` is their username."
+    ],
+    "setup": [
+      "Uses the welcome channel. Change the name if your server uses another one.",
+      "Needs the Server Members intent, like the welcome message."
+    ],
+    "needsWeb": false,
+    "files": {
+      "goodbye.tusk": "# Notes when someone leaves the server.\non leave toall\n    send event_member's name + \" left the server.\" to get channel \"welcome\"\nend\n"
+    },
+    "who": "Small servers where every member counts and mods like to know who left.",
+    "variations": [
+      "Send it to a private #mod-log channel instead of #welcome.",
+      "Add the member count with event_server's member_count."
+    ]
+  },
+  {
+    "slug": "keyword-replies",
+    "title": "Keyword replies",
+    "category": "Utility",
+    "summary": "Answers common questions and words automatically.",
+    "intro": "Most servers get the same three questions every day. Write the answer once and the bot replies whenever someone asks.",
+    "how": [
+      "`\"good morning\" in text` checks whether the words appear anywhere in the message.",
+      "`is` checks for an exact match, which suits commands like !rules.",
+      "Each `if` is separate, so add as many as you like."
+    ],
+    "setup": [
+      "Turn on the Message Content intent so the bot can read messages."
+    ],
+    "needsWeb": false,
+    "files": {
+      "replies.tusk": "# Replies to words and commands people use a lot.\non message\n    set text to event_message's content\n    if \"good morning\" in text then\n        reply to event_message with \"Good morning! ☀️\"\n    end\n    if text is \"!rules\" then\n        reply to event_message with \"1. Be kind\\n2. No spam\\n3. Ask before you advertise\"\n    end\n    if text is \"!ip\" then\n        reply to event_message with \"Our Minecraft server is play.example.net\"\n    end\nend\n"
+    },
+    "who": "Any server that answers the same question every day: the server IP, the rules, the invite link.",
+    "variations": [
+      "Add an if block per question; there's no limit.",
+      "Use `is` for commands and `in` for words that can appear anywhere.",
+      "Point !ip at your real Minecraft or game server."
+    ]
+  },
+  {
+    "slug": "lock-channel",
+    "title": "Lock and unlock a channel",
+    "category": "Moderation",
+    "summary": "Moderators type !lock to stop everyone talking in a channel, and !unlock to open it again.",
+    "intro": "Useful when a channel gets out of hand. Only people with the Mod role can use it.",
+    "how": [
+      "The bot loops over the sender's roles and looks for one named Mod.",
+      "`disallow role everyone to send_messages in channel event_channel` changes that one channel only."
+    ],
+    "setup": [
+      "Make a role called Mod, or change the name in the script.",
+      "Give the bot the Manage Roles permission, and put its role above the roles it changes."
+    ],
+    "needsWeb": false,
+    "files": {
+      "lock.tusk": "# !lock and !unlock, for members with the Mod role.\non message\n    set c to event_message's content\n    if c is \"!lock\" or c is \"!unlock\" then\n        set allowed to false\n        loop all items in event_user's roles as r\n            if r's name is \"Mod\" then\n                set allowed to true\n            end\n        end\n        set everyone to get role \"@everyone\" in event_server\n        if allowed is false then\n            reply to event_message with \"Only moderators can do that.\"\n        elseif c is \"!lock\" then\n            disallow role everyone to send_messages in channel event_channel\n            reply to event_message with \"🔒 Channel locked.\"\n        else\n            allow role everyone to send_messages in channel event_channel\n            reply to event_message with \"🔓 Channel unlocked.\"\n        end\n    end\nend\n"
+    },
+    "who": "Moderators who need to calm a channel down quickly.",
+    "variations": [
+      "Lock every channel at once during a raid.",
+      "Post the reason in the channel before locking it."
+    ]
+  },
+  {
+    "slug": "magic-8-ball",
+    "title": "Magic 8-ball",
+    "category": "Games",
+    "summary": "!8ball answers any yes or no question with a random reply.",
+    "intro": "Everyone's favourite pointless bot command. Ask it anything and it picks one of its answers.",
+    "how": [
+      "`split c from 0 till 7` takes the first seven characters, so the bot knows the message starts with !8ball.",
+      "`random item of [...]` picks one answer from the list."
+    ],
+    "setup": [
+      "Turn on the Message Content intent.",
+      "Add your own answers to the list. Keep commas out of the answers, since commas separate the items."
+    ],
+    "needsWeb": false,
+    "files": {
+      "8ball.tusk": "# !8ball <question> gets a random answer.\non message\n    set c to event_message's content\n    set start to split c from 0 till 7\n    if start is \"!8ball \" then\n        set answers to [\"Yes.\", \"No.\", \"Ask again later.\", \"Without a doubt.\", \"Very doubtful.\", \"Signs point to yes.\", \"Better not tell you now.\"]\n        reply to event_message with \"🎱 \" + random item of answers\n    end\nend\n"
+    },
+    "who": "Fun servers that like a running joke.",
+    "variations": [
+      "Write answers in your server's own in-jokes.",
+      "Add a rare answer that only comes up one time in fifty."
+    ]
+  },
+  {
+    "slug": "message-counter",
+    "title": "Message counter",
+    "category": "Community",
+    "summary": "Counts each member's messages. !count shows yours.",
+    "intro": "A light activity tracker. It's the simplest way to see TuSK's database keep numbers across restarts.",
+    "how": [
+      "`getDBData for event_user \"messages\"` reads this person's count, which is nothing the first time.",
+      "`setDBData` saves the new count. TuskCord keeps the database between restarts.",
+      "Messages from bots never count, because `on message` ignores them."
+    ],
+    "setup": [
+      "Turn on the Message Content intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "counter.tusk": "# Adds one to the sender's count for every message.\non message\n    set count to getDBData for event_user \"messages\"\n    if count is nothing then\n        set count to 0\n    end\n    setDBData for event_user \"messages\" count + 1\nend\n\n# !count shows how many messages you've sent.\non message\n    if event_message's content is \"!count\" then\n        set count to getDBData for event_user \"messages\"\n        reply to event_message with \"You have sent \" + convert count to STRING + \" messages here.\"\n    end\nend\n"
+    },
+    "who": "Communities that like a bit of friendly competition.",
+    "variations": [
+      "Give a shout-out at 100, 500 and 1,000 messages.",
+      "Count per channel instead of per person."
+    ]
+  },
+  {
+    "slug": "minecraft-server-status",
+    "title": "Minecraft server status",
+    "category": "Utility",
+    "summary": "!mc shows whether your Minecraft server is up and how many people are on.",
+    "intro": "Saves your players from opening the launcher just to check. The bot asks the free mcsrvstat.us service and answers in a line.",
+    "how": [
+      "`request ... get` fetches the server's status as JSON.",
+      "`r's tson` reads the JSON, and `get \"online\" in data` picks one field out of it.",
+      "If the server is down, the API says online is false and the bot says so."
+    ],
+    "setup": [
+      "Put your own server address in place of play.example.net.",
+      "The bot needs web access to reach mcsrvstat.us. Premium includes it, or free bots can get it with the one-time Web Access purchase."
+    ],
+    "needsWeb": true,
+    "files": {
+      "minecraft.tusk": "# !mc checks your Minecraft server through mcsrvstat.us.\n# Put your server's address at the end of the link.\non message\n    if event_message's content is \"!mc\" then\n        set r to request \"https://api.mcsrvstat.us/3/play.example.net\" get\n        set data to r's tson\n        if get \"online\" in data then\n            set players to get \"players\" in data\n            reply to event_message with \"The server is up with \" + convert get \"online\" in players to STRING + \" players on.\"\n        else\n            reply to event_message with \"The server looks offline right now.\"\n        end\n    end\nend\n"
+    },
+    "who": "Minecraft communities whose players ask \"is the server up?\" every evening.",
+    "variations": [
+      "Show the player count in the bot's status line.",
+      "Post in #status when the server goes down, with on ready toall and a wait loop.",
+      "Add the server version from the same API."
+    ]
+  },
+  {
+    "slug": "online-announcement",
+    "title": "Online announcement",
+    "category": "Utility",
+    "summary": "Posts in #logs every time the bot starts.",
+    "intro": "Lets your team see when the bot restarted, for example after you applied changes.",
+    "how": [
+      "`on ready toall` runs once, after the bot has signed in and loaded its scripts."
+    ],
+    "setup": [
+      "Make a channel called logs, or change the name."
+    ],
+    "needsWeb": false,
+    "files": {
+      "online.tusk": "# Says hello in #logs whenever the bot starts.\non ready toall\n    send \"I'm back online. ✅\" to get channel \"logs\"\nend\n"
+    },
+    "who": "Bot owners who want to know when their bot restarted.",
+    "variations": [
+      "Include the time with a database counter of restarts."
+    ]
+  },
+  {
+    "slug": "poll",
+    "title": "Yes or no poll",
+    "category": "Community",
+    "summary": "!poll asks a question, !yes and !no vote once per person, !results counts them.",
+    "intro": "A quick way to settle pizza versus pasta. Each channel keeps its own poll, and everyone gets one vote per poll.",
+    "how": [
+      "The bot keeps the poll's number and the two counts in the channel's own database, so they survive a restart.",
+      "Each person's database remembers the last poll they voted in. That's how it stops double votes.",
+      "Starting a new poll resets both counts."
+    ],
+    "setup": [
+      "Turn on the Message Content intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "poll.tusk": "# !poll <question> starts a poll in this channel.\non message\n    set c to event_message's content\n    set start to split c from 0 till 6\n    if start is \"!poll \" then\n        set id to getDBData for event_channel \"poll\"\n        if id is nothing then\n            set id to 0\n        end\n        set id to id + 1\n        set question to split c from 6 till length of c\n        setDBData for event_channel \"poll\" id\n        setDBData for event_channel \"yes\" 0\n        setDBData for event_channel \"no\" 0\n        reply to event_message with \"Poll \" + convert id to STRING + \" - \" + question + \" - vote with !yes or !no\"\n    end\nend\n\n# !yes and !no count one vote per person per poll.\non message\n    set c to event_message's content\n    if c is \"!yes\" or c is \"!no\" then\n        set id to getDBData for event_channel \"poll\"\n        set voted to getDBData for event_user \"voted\"\n        if id is nothing then\n            reply to event_message with \"No poll here yet. Start one with !poll\"\n        elseif voted is id then\n            reply to event_message with \"You already voted in this poll\"\n        else\n            set key to split c from 1 till length of c\n            set n to getDBData for event_channel key\n            setDBData for event_channel key n + 1\n            setDBData for event_user \"voted\" id\n            reply to event_message with \"Got it\"\n        end\n    end\nend\n\n# !results shows the count so far.\non message\n    if event_message's content is \"!results\" then\n        set yes to getDBData for event_channel \"yes\"\n        set no to getDBData for event_channel \"no\"\n        reply to event_message with \"Yes - \" + convert yes to STRING + \" / No - \" + convert no to STRING\n    end\nend\n"
+    },
+    "who": "Friend groups and communities that decide things together: game night, movie, next event.",
+    "variations": [
+      "Swap yes and no for two options of your own, like !pizza and !pasta.",
+      "Show the results automatically every tenth vote.",
+      "Keep one poll per channel so several can run at once."
+    ]
+  },
+  {
+    "slug": "random-fact",
+    "title": "Random fact",
+    "category": "Fun",
+    "summary": "!fact posts a random useless fact from the web.",
+    "intro": "A quick example of calling a web API and reading one field from its JSON.",
+    "how": [
+      "`request ... get` fetches a random fact.",
+      "`get \"text\" in r's tson` picks the fact out of the answer."
+    ],
+    "setup": [
+      "Needs web access: Premium, or the one-time Web Access purchase."
+    ],
+    "needsWeb": true,
+    "files": {
+      "fact.tusk": "# !fact gets a random fact from uselessfacts.jsph.pl.\non message\n    if event_message's content is \"!fact\" then\n        set r to request \"https://uselessfacts.jsph.pl/api/v2/facts/random\" get\n        reply to event_message with \"🧠 \" + get \"text\" in r's tson\n    end\nend\n"
+    },
+    "who": "Quiet servers that want something to talk about.",
+    "variations": [
+      "Post a fact every morning with on ready toall and wait.",
+      "Use a joke API instead of facts."
+    ]
+  },
+  {
+    "slug": "reaction-log",
+    "title": "Reaction log",
+    "category": "Utility",
+    "summary": "Writes every reaction to #logs, with who reacted.",
+    "intro": "A simple audit trail, and a template for anything that should happen on a reaction.",
+    "how": [
+      "`on reaction toall` runs for every reaction the bot can see.",
+      "`event_reaction's emoji's name` is the emoji itself."
+    ],
+    "setup": [
+      "Make a channel called logs."
+    ],
+    "needsWeb": false,
+    "files": {
+      "reactions.tusk": "# Logs reactions in #logs.\non reaction toall\n    send event_user's name + \" reacted with \" + event_reaction's emoji's name to get channel \"logs\"\nend\n"
+    },
+    "who": "Mods who want a simple audit trail, and anyone building reaction-based features.",
+    "variations": [
+      "Only log reactions in one channel by checking the channel's name.",
+      "Turn it into reaction roles by granting a role instead of logging."
+    ]
+  },
+  {
+    "slug": "rock-paper-scissors",
+    "title": "Rock, paper, scissors",
+    "category": "Games",
+    "summary": "!rps rock plays a round against the bot.",
+    "intro": "A small game that shows if, elseif and else working together.",
+    "how": [
+      "The bot works out which choice the player's pick beats, then compares it with its own random pick.",
+      "Anything that isn't rock, paper or scissors gets a short how-to."
+    ],
+    "setup": [
+      "Turn on the Message Content intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "rps.tusk": "# !rps rock, !rps paper or !rps scissors plays one round.\non message\n    set c to event_message's content\n    set start to split c from 0 till 5\n    if start is \"!rps \" then\n        set you to split c from 5 till length of c\n        set me to random item of [\"rock\", \"paper\", \"scissors\"]\n        set beats to \"\"\n        if you is \"rock\" then\n            set beats to \"scissors\"\n        elseif you is \"paper\" then\n            set beats to \"rock\"\n        elseif you is \"scissors\" then\n            set beats to \"paper\"\n        end\n        if beats is \"\" then\n            reply to event_message with \"Pick rock or paper or scissors - like !rps rock\"\n        elseif you is me then\n            reply to event_message with \"I picked \" + me + \" too. A draw!\"\n        elseif me is beats then\n            reply to event_message with \"I picked \" + me + \". You win!\"\n        else\n            reply to event_message with \"I picked \" + me + \". I win!\"\n        end\n    end\nend\n"
+    },
+    "who": "Gaming servers that want a quick game in chat.",
+    "variations": [
+      "Count wins per person with setDBData.",
+      "Add lizard and spock, the way the internet intended."
+    ]
+  },
+  {
+    "slug": "say-command",
+    "title": "Say command",
+    "category": "Utility",
+    "summary": "Moderators type !say and the bot repeats the rest of the message, then deletes the original.",
+    "intro": "For announcements that should come from the bot rather than a person.",
+    "how": [
+      "Everything after \"!say \" is cut out with `split c from 5 till length of c`.",
+      "The bot deletes the command message, then sends the text in the same channel."
+    ],
+    "setup": [
+      "Only members with the Mod role can use it.",
+      "Give the bot the Manage Messages permission."
+    ],
+    "needsWeb": false,
+    "files": {
+      "say.tusk": "# !say <text> makes the bot post the text. Mod role only.\non message\n    set c to event_message's content\n    set start to split c from 0 till 5\n    if start is \"!say \" then\n        set allowed to false\n        loop all items in event_user's roles as r\n            if r's name is \"Mod\" then\n                set allowed to true\n            end\n        end\n        if allowed then\n            set text to split c from 5 till length of c\n            delete message event_message\n            send text to event_channel\n        end\n    end\nend\n"
+    },
+    "who": "Moderators who post announcements as the bot.",
+    "variations": [
+      "Send to #announcements instead of the current channel."
+    ]
+  },
+  {
+    "slug": "server-info",
+    "title": "Server info",
+    "category": "Utility",
+    "summary": "!server says the server's name and how many members it has.",
+    "intro": "A good script to read if you're learning how properties work in TuSK.",
+    "how": [
+      "`event_server` is the server the message came from.",
+      "`'s` reads a property, like `s's member_count`.",
+      "`convert ... to STRING` turns the number into text so it can join the sentence."
+    ],
+    "setup": [
+      "Turn on the Message Content intent."
+    ],
+    "needsWeb": false,
+    "files": {
+      "server.tusk": "# !server shows a few facts about this server.\non message\n    if event_message's content is \"!server\" then\n        set s to event_server\n        reply to event_message with s's name + \" has \" + convert s's member_count to STRING + \" members.\"\n    end\nend\n"
+    },
+    "who": "Anyone learning TuSK. It's the shortest way to see properties at work.",
+    "variations": [
+      "Add the server's boost level with premium_tier.",
+      "Show when the server was created with created_at."
+    ]
+  },
+  {
+    "slug": "slowmode",
+    "title": "Slowmode command",
+    "category": "Moderation",
+    "summary": "!slow turns on a 10-second slowmode, !fast turns it off. Moderators only.",
+    "intro": "Calms a busy channel down without locking it.",
+    "how": [
+      "`change slowmode of channel event_channel to 10` sets the seconds between messages.",
+      "The reason after `because` shows in your server's audit log."
+    ],
+    "setup": [
+      "Make a role called Mod, or change the name.",
+      "Give the bot the Manage Channels permission."
+    ],
+    "needsWeb": false,
+    "files": {
+      "slowmode.tusk": "# !slow and !fast, for members with the Mod role.\non message\n    set c to event_message's content\n    if c is \"!slow\" or c is \"!fast\" then\n        set allowed to false\n        loop all items in event_user's roles as r\n            if r's name is \"Mod\" then\n                set allowed to true\n            end\n        end\n        if allowed is false then\n            reply to event_message with \"Only moderators can do that.\"\n        elseif c is \"!slow\" then\n            change slowmode of channel event_channel to 10 because \"Asked for by a moderator\"\n            reply to event_message with \"🐢 Slowmode is on - one message every 10 seconds.\"\n        else\n            change slowmode of channel event_channel to 0 because \"Asked for by a moderator\"\n            reply to event_message with \"Slowmode is off.\"\n        end\n    end\nend\n"
+    },
+    "who": "Busy servers during events, giveaways and launches.",
+    "variations": [
+      "Let moderators choose the seconds, like !slow 30.",
+      "Switch slowmode on automatically when messages come in too fast."
+    ]
+  },
+  {
+    "slug": "suggestion-box",
+    "title": "Suggestion box",
+    "category": "Community",
+    "summary": "!suggest sends an idea to a suggestions channel for your team to read.",
+    "intro": "Collects ideas in one place instead of scattered across chats.",
+    "how": [
+      "The bot thanks the member first, then posts the idea with their name in #suggestions.",
+      "`split c from 9 till length of c` keeps everything after \"!suggest \"."
+    ],
+    "setup": [
+      "Make a channel called suggestions. Members don't need to see it."
+    ],
+    "needsWeb": false,
+    "files": {
+      "suggest.tusk": "# !suggest <idea> sends the idea to #suggestions.\non message\n    set c to event_message's content\n    set start to split c from 0 till 9\n    if start is \"!suggest \" then\n        set idea to split c from 9 till length of c\n        set note to \"💡 \" + event_user's name + \" suggests - \" + idea\n        reply to event_message with \"Thanks! Your idea went to the team.\"\n        send note to get channel \"suggestions\"\n    end\nend\n"
+    },
+    "who": "Servers that want ideas from members without cluttering #general.",
+    "variations": [
+      "Ask members to vote on each idea in #suggestions with reactions.",
+      "Number each suggestion with a counter in the database."
+    ]
+  },
+  {
+    "slug": "ticket-system",
+    "title": "Support tickets",
+    "category": "Moderation",
+    "summary": "!ticket opens a private channel for one member and your team. !close deletes it.",
+    "intro": "Members type !ticket and get their own channel that only they and your moderators can read. When the problem is solved, anyone in the ticket types !close.",
+    "how": [
+      "`create channel named ... in event_server` makes the channel and gives it back.",
+      "`disallow role everyone to view_channel` hides it from the server, and `allow user event_user` lets the member back in.",
+      "!close only works in channels whose name starts with ticket-, so it can't delete #general."
+    ],
+    "setup": [
+      "Give the bot the Manage Channels and Manage Roles permissions.",
+      "Moderators with Administrator see every ticket. For a smaller team, add an allow line for your moderator role."
+    ],
+    "needsWeb": false,
+    "files": {
+      "tickets.tusk": "# !ticket opens a private channel for the member who asked.\non message\n    if event_message's content is \"!ticket\" then\n        set ticket to create channel named \"ticket-\" + event_user's name in event_server\n        set everyone to get role \"@everyone\" in event_server\n        disallow role everyone to view_channel in channel ticket\n        allow user event_user to view_channel in channel ticket\n        send \"Hi \" + event_user's mention + \" - tell us what you need. Type !close when you're done.\" to ticket\n    end\nend\n\n# !close deletes the ticket. It only works inside ticket channels.\non message\n    if event_message's content is \"!close\" then\n        if \"ticket-\" in event_channel's name then\n            delete channel event_channel\n        end\n    end\nend\n"
+    },
+    "who": "Communities with staff who handle reports, appeals, orders or support.",
+    "variations": [
+      "Name channels ticket-<name> so moderators can find them in the list.",
+      "Add an allow line for your Mod role so only staff and the member see it.",
+      "Send a log line to #mod-log when a ticket opens."
+    ]
+  },
+  {
+    "slug": "welcome-message",
+    "title": "Welcome message",
+    "category": "Welcome",
+    "summary": "Greets every new member by name in your welcome channel.",
+    "intro": "The first thing most servers want. When someone joins, the bot posts a hello that pings them, so they know where to start.",
+    "how": [
+      "`on join toall` runs once for every new member.",
+      "`event_member's mention` turns into a ping for the person who joined.",
+      "`get channel \"welcome\"` finds the channel by its name."
+    ],
+    "setup": [
+      "Make a channel called welcome, or change the name in the script.",
+      "In the Discord Developer Portal, turn on the Server Members intent so the bot hears joins."
+    ],
+    "needsWeb": false,
+    "files": {
+      "welcome.tusk": "# Greets everyone who joins, in the channel called \"welcome\".\n# Change the words or the channel name to suit your server.\non join toall\n    send \"Welcome to the server \" + event_member's mention + \"! Say hi in #general.\" to get channel \"welcome\"\nend\n"
+    },
+    "who": "Any server that wants new people to feel noticed in the first minute.",
+    "variations": [
+      "Send the rules channel's name in the same message so people know where to look.",
+      "Pair it with Auto role so the newcomer gets a Member role at the same moment.",
+      "Post in #general instead of #welcome if your server is small and chatty."
+    ]
+  },
+  {
+    "slug": "word-filter",
+    "title": "Word filter",
+    "category": "Moderation",
+    "summary": "Deletes messages with words you ban and asks the sender to keep it friendly.",
+    "intro": "Not a replacement for real moderators, but it catches the obvious stuff while you sleep.",
+    "how": [
+      "`\"badword\" in text` checks for the word anywhere in the message.",
+      "`delete message event_message` removes it, then the bot posts a short warning in the same channel."
+    ],
+    "setup": [
+      "Give the bot the Manage Messages permission.",
+      "Copy the if block for each word you want to ban."
+    ],
+    "needsWeb": false,
+    "files": {
+      "filter.tusk": "# Deletes messages that contain a banned word.\n# Copy the if block for each word you want to catch.\non message\n    set text to event_message's content\n    if \"badword\" in text then\n        delete message event_message\n        send event_user's mention + \" please keep it friendly.\" to event_channel\n    end\nend\n"
+    },
+    "who": "Family-friendly and school servers that want the worst words gone, even at 3am.",
+    "variations": [
+      "Add an if block per word.",
+      "Log what was removed to #mod-log for your moderators."
+    ]
+  }
+]
