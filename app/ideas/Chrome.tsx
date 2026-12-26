@@ -1,7 +1,8 @@
 import { Button } from "@tutla/design/primitives";
 import { BackgroundGrid } from "@tutla/design/animations";
-import { Navbar, Footer } from "@tutla/design/components";
-import { DISCORD, GITHUB, TUSKCORD, docs } from "../links";
+import { Navbar } from "@tutla/design/components";
+import { GITHUB, TUSKCORD, docs } from "../links";
+import { SiteFooter } from "../SiteFooter";
 
 export const nav = [
   { label: "Bot ideas", href: "/ideas" },
@@ -18,17 +19,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       <BackgroundGrid />
       <Navbar brand="tusk" brandSuffix=".tutla.net" brandHref="/" links={nav} action={<Button variant="accent" size="sm" href={docs("install")}>Get started</Button>} />
       <main className="wrap">{children}</main>
-      <Footer
-        links={[
-          { label: "Bot ideas", href: "/ideas" },
-          { label: "Docs", href: docs(), external: true },
-          { label: "TuskCord", href: TUSKCORD, external: true },
-          { label: "GitHub", href: GITHUB, external: true },
-          { label: "Discord", href: DISCORD, external: true },
-        ]}
-      >
-        TuSK by Tutla Studios
-      </Footer>
+      <SiteFooter />
     </>
   );
 }
